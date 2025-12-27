@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalpataru Cultural Association - Preserving Bengali Heritage</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c5530;
+            --secondary: #d4af37;
+            --accent: #8b4513;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --success: #28a745;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(44, 85, 48, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: transparent;
+            color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            color: var(--dark);
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-scrolled {
+            padding: 0.8rem 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--secondary);
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--secondary);
+        }
+        
+        nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 85, 48, 0.85), rgba(44, 85, 48, 0.85)), 
+                        url('https://images.unsplash.com/photo-1547825407-12d434919a3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 180px 0 120px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Pathshala Section */
+        .pathshala-section {
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pathshala-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .pathshala-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .pathshala-text p {
+            margin-bottom: 2rem;
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .pathshala-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 500px;
+        }
+        
+        .pathshala-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .pathshala-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .values-list {
+            margin-top: 2rem;
+        }
+        
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .value-icon {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        /* Activities Section */
+        .activities-section {
+            background: linear-gradient(135deg, #f8f4f0 0%, #f1e9e0 100%);
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .activity-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .activity-card:hover .activity-image img {
+            transform: scale(1.1);
+        }
+        
+        .activity-content {
+            padding: 1.5rem;
+        }
+        
+        .activity-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .activity-tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            background-color: white;
+        }
+        
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 3rem;
+            background: var(--light);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--light);
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a24 100%);
+            color: white;
+        }
+        
+        .contact-section .section-title {
+            color: white;
+        }
+        
+        .contact-section .section-title:after {
+            background: var(--secondary);
+        }
+        
+        .contact-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            width: 40px;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            gap: 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .pathshala-content, .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                pointer-events: none;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .pathshala-image, .about-image {
+                height: 400px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .testimonial-slide {
+                padding: 2rem;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-pagoda logo-icon"></i>
+                <h1>Kalpataru</h1>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#pathshala">Pathshala</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animate-fade-in-up">
+                <h1>Kalpataru Cultural Association</h1>
+                <p class="hero-subtitle">Preserving the rich heritage of Bengali culture in Pune through community events, education, and cultural celebrations since 1999. Join us in creating meaningful connections and celebrating our traditions.</p>
+                <div class="hero-buttons">
+                    <a href="#pathshala" class="btn btn-secondary">
+                        <i class="fas fa-book-open"></i> Explore Pathshala
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-people-group"></i> Join Our Community
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pathshala Section -->
+    <section class="pathshala-section" id="pathshala">
+        <div class="container">
+            <div class="pathshala-content">
+                <div class="pathshala-text" data-aos="fade-right">
+                    <h2 class="section-title">Pathshala</h2>
+                    <p>"Pathshala" is a nurturing space for learning and celebrating Bengali language, music, dance, and drawing. We welcome learners of all ages to explore their creativity and connect with rich cultural traditions.</p>
+                    <p>Our mission is to create a home away from home for Bengalis in Pune, fostering cultural exchange, preserving traditions, and building a strong community spirit through various cultural, educational, and social initiatives.</p>
+                    <a href="#contact" class="btn">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Students Enrolled</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Expert Instructors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pathshala-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pathshala Learning Session">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About Kalpataru</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Learn More About Us and Our Core Values</p>
+            
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <h3>Our Core Values</h3>
+                    <div class="values-list">
+                        <div class="value-item">
+                            <i class="fas fa-eye value-icon"></i>
+                            <div>
+                                <h4>Transparency</h4>
+                                <p>Transparency in all our dealings. We believe in open communication and accountability in every aspect of our organization.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-heart value-icon"></i>
+                            <div>
+                                <h4>Respect & Love</h4>
+                                <p>Loving and respecting each other's thoughts and opinions. We foster an environment of mutual respect and understanding.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-comments value-icon"></i>
+                            <div>
+                                <h4>Equal Expression</h4>
+                                <p>Ensuring every member has an equal right to express themselves. Your voice matters in our community.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>At Kalpataru, we're committed to creating a harmonious and inclusive environment where every voice is heard and valued. Together, we'll make decisions in a transparent and collaborative manner. Let's work together to build a vibrant community that celebrates our cultural heritage and fosters lasting connections!</p>
+                </div>
+                
+                <div class="stats-container" data-aos="fade-left">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Events This Year</div>
+                            <p class="stat-desc">A Tapestry of Traditions - From Saraswati Puja to Chutir Pathshala</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Average Footfall</div>
+                            <p class="stat-desc">Rhythms of Togetherness - Your support speaks volumes</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">400+</div>
+                            <div class="stat-label">Our Members</div>
+                            <p class="stat-desc">Harmony Through Culture - Growing cultural family</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10</div>
+                            <div class="stat-label">Adopted Students</div>
+                            <p class="stat-desc">Seeds of Hope - Nurturing future artists and learners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities-section" id="activities">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Activities</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Crafted With Care - Celebrating Culture Through Events</p>
+            
+            <div class="activities-grid">
+                <!-- Crafted With Care -->
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1565992441121-4367c2967103?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Saraswati Puja">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Crafted with care</span>
+                        <h3>Saraswati Aradhana</h3>
+                        <p>A serene celebration honoring the Goddess of knowledge, music, and the arts. Wisdom in devotion.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Rong Milanti">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Crafted with care</span>
+                        <h3>Rong Milanti</h3>
+                        <p>A riot of colors and joy where the community comes together in vibrant celebration and unity.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Borsoboron">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Crafted with care</span>
+                        <h3>Borsoboron Utsav</h3>
+                        <p>A traditional welcome to the Bengali New Year, embracing heritage through music, dance, and laughter.</p>
+                    </div>
+                </div>
+                
+                <!-- Moments in Making -->
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Community Picnic">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Moments in Making</span>
+                        <h3>Community Picnic</h3>
+                        <p>A day of fun, laughter, and bonding amidst nature, strengthening our community ties.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1588411072922-6d5e6c62f663?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Matri Bondona">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Moments in Making</span>
+                        <h3>Matri Bondona</h3>
+                        <p>A grand celebration with rituals, performances, and community bonding - In the Lap of the Divine.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="activity-image">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Student Adoption">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">Hearts in Action</span>
+                        <h3>Student Adoption Program</h3>
+                        <p>Shaping Young Dreams - Kalpataru has adopted 10 financially challenged students, covering all academic expenses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Community Testimonials</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Hear what our community members say about Kalpataru</p>
+            
+            <div class="testimonials-slider">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <!-- Testimonial slides will be added by JavaScript -->
+                </div>
+            </div>
+            <div class="slider-nav" id="testimonialsNav">
+                <!-- Navigation dots will be added by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Find answers to common questions about Kalpataru</p>
+            
+            <div class="faq-container">
+                <!-- FAQ items will be added by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Need Help? Get in touch with Kalpataru Cultural Association</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <div>
+                                <strong>Address</strong><br>
+                                Handewadi Road, Hadapsar<br>
+                                Pune, Maharashtra 411028
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <div>
+                                <strong>Call Us</strong><br>
+                                +91 99705 02036<br>
+                                +91 93282 57355
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>
+                                <strong>Email Us</strong><br>
+                                kalpataruculturalfoundation@gmail.com
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Kalpataru Cultural Association</h3>
+                    <p>Preserving and promoting Bengali culture in Pune through community events, education, and cultural celebrations since 1999.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#pathshala"><i class="fas fa-book"></i> Pathshala</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#activities"><i class="fas fa-calendar-alt"></i> Activities</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-comment"></i> Testimonials</a></li>
+                        <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#contact"><i class="fas fa-address-book"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Vision</h3>
+                    <p>We are excited to introduce Kalpataru, a community-driven initiative dedicated to promoting Bengali art and culture. Come, be a part of this cultural celebration and help us foster a vibrant community that honors Bengali heritage.</p>
+                    <p><strong>The 5T Vision:</strong> Trust, Transparency, Teamwork, Togetherness, Tradition</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Kalpataru Cultural Association. All rights reserved.</p>
+                <p>Handewadi Road, Hadapsar, Pune 411028 | Phone: 9970502036 / 9328257355</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Testimonials Data
+        const testimonialsData = [
+            {
+                name: "Kunal Ghosh",
+                text: "What an amazing day spent today with the Kalpataru family. A huge thanks to Arindam, Sambaran, Shubham, Sumanto, Ayantika and everyone from the organizing committee to make this happen. Organizing a picnic for 100 odd people is by no means a small feat. Also, kudos and a huge thanks to Kakoli and Didi's Kitchen team for the lips smacking breakfast and lunch. Looking forward to more such fun engagement 🙏🏼"
+            },
+            {
+                name: "Rupam Ganguly",
+                text: "It was an absolute pleasure to spend a wonderful day with the Kalpataru family. My sincere appreciation to Arindam, Sambaran, Shubham, Sumanto, Ayantika, and the entire organising committee for their exceptional efforts in planning and executing such a well-coordinated event. Organising a picnic for over 100 participants is no small undertaking, and the seamless execution is a testament to your dedication and teamwork."
+            },
+            {
+                name: "Ameet Dutt",
+                text: "What an incredible day with the Kalpataru family! Huge thanks to the organizing team—Arindam, Sambaran, Shubham, Sumanto, Ayantika & all—for making it happen. Hats off to Kakoli & Didi's Kitchen for the delicious meals. Grateful to every member who joined—your energy made it special. Can’t wait for the same spirit during our first Durga Pujo! 🙏🏼"
+            },
+            {
+                name: "Subham Roy",
+                text: "Fresh off the fun and bonding at Kalpataru Cultural Association’s first-ever picnic! A big thank you to everyone who joined and made it a day to remember. The energy, the vibe, the togetherness — this is just a glimpse of what’s coming your way. We look forward to seeing each one of you again, and through you, even more new faces, at our grand inaugural Durga Puja . Let’s make it bigger, warmer, and unforgettable — together!"
+            },
+            {
+                name: "Rajat Some",
+                text: "Thank you all for making this picnic successful. It was a memorable day and absolute pleasure to spend a wonderful day with the Kalpataru family. My sincere appreciation to Sambaran Da, Arindam Da, Pallav Da, Shubham Da, Sumanto Da, Ayantika Di, Kunal Da and the entire organising committee for their exceptional efforts in planning and executing such a well-coordinated event. Thankyou everyone."
+            }
+        ];
+        
+        // FAQ Data
+        const faqData = [
+            {
+                question: "Is Kalpataru new group? What is its principle?",
+                answer: "Kalpataru is a newly formed community brought together by like-minded individuals who value transparency and inclusivity. Our principles are: Transparency in all our dealings. Equal opportunities for everyone to participate and contribute. Open communication and respectful dialogue. Let's grow together."
+            },
+            {
+                question: "Why Kalpataru, when old groups exists?",
+                answer: "While other groups may focus on professional ambitions and individual agendas, Kalpataru is driven by a deeper purpose. As a member of Kalpataru, you will experience the nostalgia of participating in traditional pujas and cultural events just like did in your childhood. Our mission is to reconnect our young generation with their cultural heritage."
+            },
+            {
+                question: "Is the event venue for Kalpataru's upcoming event near my location?",
+                answer: "Distance is relative and It's the enthusiasm and interest that matters. Join us at Kalpataru's upcoming event, conveniently located near NIBM, Undri, Handewadi, and Hadapsar. Come experience an epicenter of love, care and inclusiveness!"
+            },
+            {
+                question: "Will it be just another typical Pujo event, where I contribute, eat bhog and leave? Or will it be something more meaningful?",
+                answer: "The 5T vision of Kalpataru is clear and concise: T - Trust, T - Transparency, T - Teamwork, T - Togetherness, T - Tradition. This framework provides a strong foundation for building a harmonious and inclusive community."
+            },
+            {
+                question: "Have something else on your mind?",
+                answer: "Please call or DM any admin of Kalpataru. You can reach us at 9970502036 / 9328257355 or email us at kalpataruculturalfoundation@gmail.com"
+            }
+        ];
+        
+        // DOM Elements
+        const header = document.getElementById('header');
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const testimonialsTrack = document.getElementById('testimonialsTrack');
+        const testimonialsNav = document.getElementById('testimonialsNav');
+        const faqContainer = document.querySelector('.faq-container');
+        const contactForm = document.getElementById('contactForm');
+        
+        // Initialize Testimonials Slider
+        function initTestimonials() {
+            testimonialsTrack.innerHTML = '';
+            testimonialsNav.innerHTML = '';
+            
+            testimonialsData.forEach((testimonial, index) => {
+                // Create slide
+                const slide = document.createElement('div');
+                slide.className = 'testimonial-slide';
+                slide.innerHTML = `
+                    <div class="testimonial-content">
+                        "${testimonial.text}"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            ${testimonial.name.charAt(0)}
+                        </div>
+                        <div class="author-info">
+                            <h4>${testimonial.name}</h4>
+                            <p>Kalpataru Community Member</p>
+                        </div>
+                    </div>
+                `;
+                testimonialsTrack.appendChild(slide);
+                
+                // Create navigation dot
+                const dot = document.createElement('button');
+                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+                dot.setAttribute('data-index', index);
+                dot.addEventListener('click', () => goToTestimonial(index));
+                testimonialsNav.appendChild(dot);
+            });
+        }
+        
+        // Initialize FAQ
+        function initFAQ() {
+            faqContainer.innerHTML = '';
+            
+            faqData.forEach((faq, index) => {
+                const faqItem = document.createElement('div');
+                faqItem.className = 'faq-item';
+                faqItem.innerHTML = `
+                    <div class="faq-question" data-index="${index}">
+                        <span>${faq.question}</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>${faq.answer}</p>
+                    </div>
+                `;
+                faqContainer.appendChild(faqItem);
+                
+                // Add click event to FAQ question
+                const question = faqItem.querySelector('.faq-question');
+                question.addEventListener('click', () => toggleFAQ(index));
+            });
+        }
+        
+        // Testimonial Slider Functions
+        let currentTestimonial = 0;
+        
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            testimonialsTrack.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonialsData.length;
+            goToTestimonial(currentTestimonial);
+        }
+        
+        // Auto-play testimonials
+        let testimonialInterval = setInterval(nextTestimonial, 5000);
+        
+        // Pause on hover
+        testimonialsTrack.addEventListener('mouseenter', () => {
+            clearInterval(testimonialInterval);
+        });
+        
+        testimonialsTrack.addEventListener('mouseleave', () => {
+            testimonialInterval = setInterval(nextTestimonial, 5000);
+        });
+        
+        // FAQ Functions
+        function toggleFAQ(index) {
+            const faqItem = document.querySelectorAll('.faq-item')[index];
+            const answer = faqItem.querySelector('.faq-answer');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-answer').classList.remove('active');
+            });
+            
+            // Open clicked item if it was closed
+            if (!isActive) {
+                faqItem.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            // Update active navigation link
+            updateActiveNavLink();
+        });
+        
+        // Mobile navigation toggle
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Update active navigation link on scroll
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Contact form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For now, we'll just show a success message
+            alert(`Thank you ${name}! Your message has been received. We'll get back to you at ${email} soon.`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize components when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initTestimonials();
+            initFAQ();
+            updateActiveNavLink();
+            
+            // Add animation to elements on scroll
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('animate-fade-in-up');
+                    }
+                });
+            };
+            
+            // Initial check
+            animateOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
